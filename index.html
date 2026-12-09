@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>站点导航 · 课程与题库</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#151a21; --line:#26303c;
+    --fg:#e8ecf2; --dim:#98a3b3; --accent:#7aa2ff;
+    --card:#141a22; --maxw:1060px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:radial-gradient(1200px 600px at 78% -10%, #1c2740 0%, var(--bg) 55%) no-repeat, var(--bg);
+    color:var(--fg);
+    font:15px/1.7 "Source Han Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; min-height:100vh; overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .page{max-width:var(--maxw);margin:0 auto;padding:0 20px 64px}
+
+  /* ---------- 头图（整幅宽） ---------- */
+  .hero{
+    position:relative;height:clamp(150px,25vw,238px);margin-bottom:34px;overflow:hidden;
+    background:#0b0f15 url("assets/avatar.jpg") right center/auto 100% no-repeat;
+    border-bottom:1px solid var(--line);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(90deg, rgba(11,15,21,.98) 0%, rgba(11,15,21,.93) 38%, rgba(11,15,21,.45) 68%, rgba(11,15,21,.08) 100%),
+      radial-gradient(700px 300px at 18% 120%, rgba(122,162,255,.16), transparent 70%);
+  }
+  .hero-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;
+    max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .kicker{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#9fb4d8;margin-bottom:10px}
+  .hero h1{margin:0;font-size:clamp(23px,3.4vw,36px);font-weight:800;letter-spacing:.03em;line-height:1.2}
+  .hero p{margin:10px 0 0;color:#c3cddd;font-size:14px;max-width:30em}
+  .hero .navlink{
+    position:absolute;right:20px;top:18px;z-index:3;display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);color:#eaf1ff;
+    border-radius:999px;padding:6px 13px;font-size:12.5px;backdrop-filter:blur(6px)
+  }
+  .hero .navlink:hover{background:rgba(255,255,255,.19)}
+
+  h2.sec{font-size:12px;letter-spacing:.3em;color:var(--dim);text-transform:uppercase;margin:0 0 14px;font-weight:600}
+
+  /* ---------- 卡片 ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(288px,1fr));gap:16px;margin-bottom:44px}
+  .card{
+    display:flex;flex-direction:column;gap:10px;
+    background:linear-gradient(180deg,var(--card),var(--panel));
+    border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;
+    transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  }
+  .card:hover{transform:translateY(-3px);border-color:#3b4b64;box-shadow:0 18px 40px -22px rgba(0,0,0,.85)}
+  .card .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px;
+    background:linear-gradient(135deg,rgba(122,162,255,.22),rgba(169,139,255,.18));
+    border:1px solid rgba(122,162,255,.28)}
+  .card h3{margin:2px 0 0;font-size:17px;letter-spacing:.01em;line-height:1.45}
+  .card h3 a{border-bottom:1px solid transparent}
+  .card h3 a:hover{border-bottom-color:rgba(122,162,255,.6)}
+  .card .desc{margin:0;color:var(--dim);font-size:13.5px;line-height:1.75;flex:1}
+  .card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .card .meta span{font-size:11.5px;color:#a9b7cc;background:rgba(255,255,255,.05);
+    border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+  .card .go{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;
+    font-size:13px;color:var(--accent);font-weight:600}
+  .card .go .arrow{transition:transform .16s ease;font-weight:400}
+  .card:hover .go .arrow{transform:translateX(4px)}
+  .card .alt{margin-top:8px;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--dim)}
+  .card .alt a{color:#bcd0f5;border-bottom:1px solid rgba(188,208,245,.35)}
+  .card .alt a:hover{color:#fff}
+
+  /* ---------- 关于 ---------- */
+  .about{
+    display:grid;grid-template-columns:188px minmax(0,1fr);gap:22px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;
+  }
+  .portrait{width:188px;height:188px;border-radius:16px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:0 12px 30px -18px rgba(0,0,0,.9)}
+  .portrait img{width:100%;height:100%;object-fit:cover;display:block}
+  .about h3{margin:0 0 8px;font-size:16px}
+  .about p{margin:0;color:var(--dim);font-size:13.5px;line-height:1.8}
+  .foot{margin-top:34px;color:#6f7b8c;font-size:12px;text-align:center;line-height:1.9}
+
+  @media (max-width:760px){
+    .page{padding:0 14px 48px}
+    .hero{height:136px;margin-bottom:22px;
+      background-position:right 6px center;background-size:auto 84%}
+    .hero::before{background:linear-gradient(90deg, rgba(11,15,21,.98) 0%, rgba(11,15,21,.95) 56%, rgba(11,15,21,.5) 76%, rgba(11,15,21,.08) 100%)}
+    .hero-in{padding:0 16px;padding-right:112px}
+    .hero h1{font-size:22px;line-height:1.28}
+    .hero p{display:none}
+    .hero .navlink{display:none}
+    .cards{grid-template-columns:1fr}
+    .about{grid-template-columns:1fr;text-align:center;justify-items:center}
+    .portrait{width:150px;height:150px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <a class="navlink" href="#about">这是什么 · 一张图</a>
+  <div class="hero-in">
+    <div class="kicker">Sites</div>
+    <h1>课程录音 · 作业题库 · 判断题</h1>
+    <p>三个自己做的学习站点，同一个头图，一处入口。</p>
+  </div>
+</header>
+
+<div class="page">
+  <h2 class="sec">All sites</h2>
+  <div class="cards">
+
+    <div class="card">
+      <div class="ico">🎧</div>
+      <h3><a href="https://vicsm.github.io/instrument-course/">现代仪器分析技术 · 课程录音</a></h3>
+      <p class="desc">八节课的录音、逐句字幕、原版/中文/分栏三种课件，外加每节课的讲义 PDF。点字幕就跳到那个时间点，手机也能用。</p>
+      <div class="meta"><span>8 节课</span><span>21 639 句</span><span>573 页课件</span></div>
+      <a class="go" href="https://vicsm.github.io/instrument-course/"><span>打开课程录音站</span><span class="arrow">→</span></a>
+      <div class="alt">同一站内还有：<a href="https://vicsm.github.io/instrument-course/quiz.html">做题</a>、
+        <a href="https://vicsm.github.io/instrument-course/answers.html">作业题库（含答案）</a></div>
+    </div>
+
+    <div class="card">
+      <div class="ico">📝</div>
+      <h3><a href="https://vicsm.github.io/instrument-course/answers.html">现代材料分析方法 · 作业题库</a></h3>
+      <p class="desc">习题一到习题六，共 189 道单选与多选，带答案、解析和知识点归并；可按套练、错题重做，也支持题干搜索。</p>
+      <div class="meta"><span>6 套</span><span>189 题</span><span>含解析</span></div>
+      <a class="go" href="https://vicsm.github.io/instrument-course/answers.html"><span>打开作业题库</span><span class="arrow">→</span></a>
+    </div>
+
+    <div class="card">
+      <div class="ico">√</div>
+      <h3><a href="https://vicsm.github.io/numerical-analysis-judge/">高等数值分析 · 判断题</a></h3>
+      <p class="desc">9 章 86 道判断题，阅读模式逐题带解析，自测模式可顺序或随机、只练错题；手机端有吸顶章节目录可跳转。</p>
+      <div class="meta"><span>9 章</span><span>86 题</span><span>阅读 / 自测</span></div>
+      <a class="go" href="https://vicsm.github.io/numerical-analysis-judge/"><span>打开判断题站</span><span class="arrow">→</span></a>
+    </div>
+
+  </div>
+
+  <h2 class="sec" id="about">About</h2>
+  <div class="about">
+    <div class="portrait"><img src="assets/avatar.jpg" alt="站点头像"></div>
+    <div>
+      <h3>关于这几个站点</h3>
+      <p>都是把课程材料从雨课堂/学堂在线上下载下来、重新整理成的离线版：音频转写成字幕，课件逐页翻译成中文，题目按章归并成题库。全部是静态页面，托管在 GitHub Pages 上，不需要登录，手机浏览器直接打开即可。</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    静态站点 · GitHub Pages
+  </div>
+</div>
+
+</body>
+</html>
