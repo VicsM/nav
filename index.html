@@ -23,8 +23,8 @@
 
   /* ---------- 头图（整幅宽） ---------- */
   .hero{
-    position:relative;height:clamp(150px,25vw,238px);margin-bottom:34px;overflow:hidden;
-    background:#0b0f15 url("assets/avatar.jpg") right center/auto 100% no-repeat;
+    position:relative;margin-bottom:34px;overflow:hidden;
+    background:linear-gradient(90deg,#0b0f15 0%,#10161f 52%,#18222f 100%);
     border-bottom:1px solid var(--line);
   }
   .hero::before{
@@ -33,8 +33,12 @@
       linear-gradient(90deg, rgba(11,15,21,.98) 0%, rgba(11,15,21,.93) 38%, rgba(11,15,21,.45) 68%, rgba(11,15,21,.08) 100%),
       radial-gradient(700px 300px at 18% 120%, rgba(122,162,255,.16), transparent 70%);
   }
-  .hero-in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;
-    max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  .hero-in{position:relative;display:flex;align-items:center;gap:22px;
+    max-width:var(--maxw);margin:0 auto;padding:22px 20px 24px}
+  .hero .htxt{flex:1;min-width:0}
+  .hero .hav{flex:0 0 auto;width:clamp(112px,17vw,186px);height:clamp(112px,17vw,186px);
+    border-radius:14px;object-fit:cover;border:1px solid rgba(255,255,255,.22);
+    box-shadow:0 16px 34px -20px rgba(0,0,0,.95)}
   .kicker{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:#9fb4d8;margin-bottom:10px}
   .hero h1{margin:0;font-size:clamp(23px,3.4vw,36px);font-weight:800;letter-spacing:.03em;line-height:1.2}
   .hero p{margin:10px 0 0;color:#c3cddd;font-size:14px;max-width:30em}
@@ -88,11 +92,11 @@
 
   @media (max-width:760px){
     .page{padding:0 14px 48px}
-    .hero{height:136px;margin-bottom:22px;
-      background-position:right 6px center;background-size:auto 84%}
-    .hero::before{background:linear-gradient(90deg, rgba(11,15,21,.98) 0%, rgba(11,15,21,.95) 56%, rgba(11,15,21,.5) 76%, rgba(11,15,21,.08) 100%)}
-    .hero-in{padding:0 16px;padding-right:112px}
-    .hero h1{font-size:22px;line-height:1.28}
+    .hero{margin-bottom:20px}
+    .hero::before{background:radial-gradient(420px 180px at 0% 120%, rgba(122,162,255,.18), transparent 74%)}
+    .hero-in{padding:16px 14px;gap:12px}
+    .hero .hav{width:76px;height:76px;border-radius:12px}
+    .hero h1{font-size:19px;line-height:1.34;letter-spacing:.01em}
     .hero p{display:none}
     .hero .navlink{display:none}
     .cards{grid-template-columns:1fr}
@@ -106,9 +110,12 @@
 <header class="hero">
   <a class="navlink" href="#about">这是什么 · 一张图</a>
   <div class="hero-in">
-    <div class="kicker">Sites</div>
-    <h1>课程录音 · 作业题库 · 判断题</h1>
-    <p>三个自己做的学习站点，同一个头图，一处入口。</p>
+    <div class="htxt">
+      <div class="kicker">Sites</div>
+      <h1>课程录音 · 作业题库 · 判断题</h1>
+      <p>三个自己做的学习站点，同一个头图，一处入口。</p>
+    </div>
+    <img class="hav" src="assets/avatar.jpg" alt="">
   </div>
 </header>
 
