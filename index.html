@@ -56,6 +56,7 @@
 
   /* ---------- 卡片 ---------- */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(288px,1fr));gap:16px;margin-bottom:44px}
+  @media (min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .card{
     display:flex;flex-direction:column;gap:10px;
     background:linear-gradient(180deg,var(--card),var(--panel));
@@ -115,8 +116,8 @@
   <div class="hero-in">
     <div class="htxt">
       <div class="kicker">Sites</div>
-      <h1>课程录音 · 作业题库 · 判断题</h1>
-      <p>三个自己做的学习站点，同一个头图，一处入口。</p>
+      <h1>课程录音 · 题库 · 判断题 · 英语自测</h1>
+      <p>四个自己做的学习站点，同一个头图，一处入口。</p>
     </div>
     <img class="hav" src="assets/avatar.jpg" alt="">
   </div>
@@ -152,13 +153,21 @@
       <a class="go" href="https://vicsm.github.io/numerical-analysis-judge/"><span>打开判断题站</span><span class="arrow">→</span></a>
     </div>
 
+    <div class="card">
+      <div class="ico">Aa</div>
+      <h3><a href="https://vicsm.github.io/english-vocab-test/">研究生学术英语 · Vocabulary 篇自测</a></h3>
+      <p class="desc">Unit 1–6 共 240 道词汇题，阅读模式逐题带答案、解析与生词，练习模式可自测判分；支持搜题干/选项、只看错题，手机也能用。</p>
+      <div class="meta"><span>6 单元</span><span>240 题</span><span>阅读 / 练习</span></div>
+      <a class="go" href="https://vicsm.github.io/english-vocab-test/"><span>打开词汇自测</span><span class="arrow">→</span></a>
+    </div>
+
   </div>
 
   <h2 class="sec" id="about">About</h2>
   <div class="about">
     <div class="portrait"><img src="assets/avatar.jpg" alt="站点头像"></div>
     <div>
-      <h3>关于这几个站点</h3>
+      <h3>关于这四个站点</h3>
       <p>都是把课程材料从雨课堂/学堂在线上下载下来、重新整理成的离线版：音频转写成字幕，课件逐页翻译成中文，题目按章归并成题库。全部是静态页面，托管在 GitHub Pages 上，不需要登录，手机浏览器直接打开即可。</p>
     </div>
   </div>
