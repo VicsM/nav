@@ -71,6 +71,7 @@
   .card h3 a{border-bottom:1px solid transparent}
   .card h3 a:hover{border-bottom-color:rgba(122,162,255,.6)}
   .card .desc{margin:0;color:var(--dim);font-size:13.5px;line-height:1.75;flex:1}
+  .card > .go{margin-top:auto}
   .card .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
   .card .meta span{font-size:11.5px;color:#a9b7cc;background:rgba(255,255,255,.05);
     border:1px solid var(--line);border-radius:999px;padding:2px 9px}
@@ -101,7 +102,7 @@
     .hero-in{padding:16px 14px;gap:12px}
     .hero .hav{width:76px;height:76px;border-radius:12px}
     .hero h1{font-size:19px;line-height:1.34;letter-spacing:.01em}
-    .hero p{display:none}
+    .hero p{display:block;font-size:13px;line-height:1.6;max-width:20em;color:#b9c6da}
     .hero .navlink{display:none}
     .cards{grid-template-columns:1fr}
     .about{grid-template-columns:1fr;text-align:center;justify-items:center}
@@ -112,12 +113,11 @@
 <body>
 
 <header class="hero">
-  <a class="navlink" href="#about">这是什么 · 一张图</a>
   <div class="hero-in">
     <div class="htxt">
       <div class="kicker">Sites</div>
-      <h1>课程录音 · 题库 · 判断题 · 英语自测</h1>
-      <p>四个自己做的学习站点，同一个头图，一处入口。</p>
+      <h1>韦秦的网址导航</h1>
+      <p>细雨湿衣看不见，闲花落地听无声。</p>
     </div>
     <img class="hav" src="assets/avatar.jpg" alt="">
   </div>
@@ -129,34 +129,31 @@
 
     <div class="card">
       <div class="ico">🎧</div>
-      <h3><a href="https://vicsm.github.io/instrument-course/">现代仪器分析技术 · 课程录音</a></h3>
-      <p class="desc">九节课的录音、逐句字幕、原版/中文/分栏三种课件，外加每节课的讲义 PDF。点字幕就跳到那个时间点，手机也能用。</p>
-      <div class="meta"><span>9 节课</span><span>23 850 句</span><span>659 页课件</span></div>
+      <h3><a href="https://vicsm.github.io/instrument-course/">现代仪器分析技术课程讲义和雨课堂习题</a></h3>
+      <p class="desc">容老师开学伴的恩情还不完啊</p>
       <a class="go" href="https://vicsm.github.io/instrument-course/"><span>打开课程录音站</span><span class="arrow">→</span></a>
-      <div class="alt">同一站内还有：<a href="https://vicsm.github.io/instrument-course/quiz.html">做题</a>、
-        <a href="https://vicsm.github.io/instrument-course/answers.html">作业题库（含答案）</a></div>
     </div>
 
     <div class="card">
       <div class="ico">📝</div>
-      <h3><a href="https://vicsm.github.io/instrument-course/answers.html">现代材料分析方法 · 作业题库</a></h3>
-      <p class="desc">习题一到习题六，共 189 道单选与多选，带答案、解析和知识点归并；可按套练、错题重做，也支持题干搜索。</p>
+      <h3><a href="https://vicsm.github.io/instrument-course/answers.html">现代材料分析方法学堂在线题库</a></h3>
+      <p class="desc">容老师开学伴的恩情在这还</p>
       <div class="meta"><span>6 套</span><span>189 题</span><span>含解析</span></div>
       <a class="go" href="https://vicsm.github.io/instrument-course/answers.html"><span>打开作业题库</span><span class="arrow">→</span></a>
     </div>
 
     <div class="card">
       <div class="ico">√</div>
-      <h3><a href="https://vicsm.github.io/numerical-analysis-judge/">高等数值分析 · 判断题</a></h3>
-      <p class="desc">9 章 86 道判断题 + 68 条名词解释（LaTeX 公式），阅读逐题带解析，自测可顺序 / 随机 / 只练错题，手机端吸顶目录可跳转。</p>
+      <h3><a href="https://vicsm.github.io/numerical-analysis-judge/">高等数值分析</a></h3>
+      <p class="desc">名词解释是送分的…名词解释是送分的…名词解释是送分的…</p>
       <div class="meta"><span>9 章</span><span>86 题</span><span>68 条名词</span></div>
-      <a class="go" href="https://vicsm.github.io/numerical-analysis-judge/"><span>打开判断题站</span><span class="arrow">→</span></a>
+      <a class="go" href="https://vicsm.github.io/numerical-analysis-judge/"><span>打开数值分析</span><span class="arrow">→</span></a>
     </div>
 
     <div class="card">
       <div class="ico">Aa</div>
       <h3><a href="https://vicsm.github.io/english-vocab-test/">研究生学术英语 · Vocabulary 篇自测</a></h3>
-      <p class="desc">Unit 1–6 共 240 道词汇题，阅读模式逐题带答案、解析与生词，练习模式可自测判分；支持搜题干/选项、只看错题，手机也能用。</p>
+      <p class="desc">I WERE READIED!</p>
       <div class="meta"><span>6 单元</span><span>240 题</span><span>阅读 / 练习</span></div>
       <a class="go" href="https://vicsm.github.io/english-vocab-test/"><span>打开词汇自测</span><span class="arrow">→</span></a>
     </div>
@@ -165,19 +162,16 @@
 
   <h2 class="sec" id="about">About</h2>
   <div class="about">
-    <div class="portrait"><img src="assets/avatar.jpg" alt="站点头像"></div>
+    <div class="portrait"><img src="assets/miniprogram-code.jpg" alt="小程序码"></div>
     <div>
-      <h3>关于这四个站点</h3>
-      <p>都是把课程材料从雨课堂/学堂在线上下载下来、重新整理成的离线版：音频转写成字幕，课件逐页翻译成中文，题目按章归并成题库。全部是静态页面，托管在 GitHub Pages 上，不需要登录，手机浏览器直接打开即可。</p>
+      <h3>小程序</h3>
+      <p>手机想做就用小程序做吧，做得挺不容易的，支持一下也好。创建新用户联系我，你会有联系我的方法的qwq</p>
     </div>
   </div>
 
-  <div class="foot">
-    静态站点 · GitHub Pages
-  </div>
 </div>
   <link rel="stylesheet" href="assets/zzyn.css">
   <script>document.documentElement.setAttribute("data-zz-theme","dark");document.documentElement.setAttribute("data-zz-tokens","on")</script>
-  <script src="assets/zzyn.js" data-zz='{"site": "站点导航", "sub": "课程录音 · 题库 · 判断题 · 英语自测", "mode": "bar", "theme": "dark", "nav": ""}'></script>
+  <script src="assets/zzyn.js" data-zz='{"site": "韦秦的网址导航", "sub": "", "mode": "bar", "theme": "dark", "nav": ""}'></script>
 </body>
 </html>
